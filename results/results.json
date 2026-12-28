@@ -1,0 +1,13 @@
+{
+  "lam": 2.0,
+  "n_eval": 200000,
+  "p0_ref": 0.5,
+  "p0_hat_ref": 0.501,
+  "zero_bid_share_ref": 0.1293,
+  "ratio_zi_ref": 0.9999,
+  "ratio_drop_ref": 0.8826,
+  "ratio_pool_ref": 0.935,
+  "ratio_zi_min": 0.9995,
+  "ratio_drop_min": 0.7034,
+  "ratio_pool_min": 0.8557
+}

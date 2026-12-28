@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free wins and bid shading in a toy first price channel</title>
+<style>
+body{font:17px/1.55 Georgia,serif;max-width:760px;margin:2.2rem auto;padding:0 1rem;color:#111}
+h1{font-size:1.7rem;margin-bottom:.2rem}h2{font-size:1.15rem;margin-top:2rem;border-bottom:1px solid #ccc}
+table{border-collapse:collapse}td{border:1px solid #bbb;padding:.25rem .6rem;font:15px ui-monospace,Menlo,monospace}
+img,video{max-width:100%;height:auto}.note{background:#f4f4f4;padding:.7rem 1rem;border-left:4px solid #999}
+a{color:#0b4f9c}footer{margin-top:2.5rem;color:#555;font-size:.9rem}
+</style></head><body>
+<h1>Free wins and bid shading in a toy first price channel</h1>
+<p>On synthetic data, the demo shows how a free-win probability changes the surplus-optimal first-price bid, and how much surplus a bidder loses when its price model leaves free wins out.</p>
+<p class="note">A small toy illustration on synthetic data. Inspired by Li et al., HOB: A Holistically Optimized Bidding Strategy under Heterogeneous Bidding Environments (arXiv:2510.15238).
+It is not a reproduction of that paper and does not use its data or results.</p>
+<h2>What the demo does</h2><p>A toy first-price channel where each request is won for free with probability p0 and otherwise faces an exponential competing price. The code derives the surplus-optimal bid in closed form (via a Lambert-W style equation solved by Newton steps), shows that a zero bid becomes optimal once lam*v*(1-p0) &lt;= p0, and sweeps p0 from 0 to 0.8. At each p0 it fits three price models to 5,000 synthetic logged prices: a zero-inflated exponential, an exponential that drops the free wins, and an exponential that pools free wins as zero prices. It then reports the realized surplus of each model&#x27;s bids on 200,000 held-out synthetic requests as a fraction of the surplus from bidding with the true parameters. The left panel shows optimal bid over value against p0 for four values of lam*v, with the zero-bid thresholds marked. The right panel shows the surplus ratios. All settings belong to the toy, and the results describe only this synthetic setup.</p>
+<h2>What it showed (synthetic data, one toy setup)</h2>
+<table><tr><td>Rate of the exponential competing price (lam)</td><td>2.0</td></tr><tr><td>Held-out synthetic requests used for evaluation</td><td>200000</td></tr><tr><td>Reference free-win probability</td><td>0.5</td></tr><tr><td>Estimated free-win probability at the reference</td><td>0.501</td></tr><tr><td>Share of requests with a zero bid (reference)</td><td>0.1293</td></tr><tr><td>Surplus ratio, zero-inflated fit (reference)</td><td>0.9999</td></tr><tr><td>Surplus ratio, drop free wins fit (reference)</td><td>0.8826</td></tr><tr><td>Surplus ratio, pool free wins fit (reference)</td><td>0.935</td></tr><tr><td>Lowest surplus ratio, zero-inflated fit</td><td>0.9995</td></tr><tr><td>Lowest surplus ratio, drop free wins fit</td><td>0.7034</td></tr><tr><td>Lowest surplus ratio, pool free wins fit</td><td>0.8557</td></tr></table>
+<ul><li>In this toy run with lam = 2.0, the share of requests where the best bid is zero rose from 0.000 at a free-win probability of 0.0 to 0.949 at 0.8.</li><li>A zero-inflated exponential fit to 5,000 synthetic logged prices earned almost the same surplus as bidding with the true toy parameters at every free-win level, with its lowest ratio at 0.9995.</li><li>An exponential fit that dropped the free wins lost more surplus as free wins became common, falling to a ratio of 0.703 at a free-win probability of 0.8.</li><li>An exponential fit that pooled free wins as zero prices did better than dropping them but still fell to 0.856 at a free-win probability of 0.8.</li><li>At the reference free-win probability of 0.5, the fitted estimate was 0.501, 0.1293 of requests got a zero bid, and the drop and pool models reached ratios of 0.8826 and 0.935.</li></ul>
+<p><img src="figure.png" alt="Figure from the demo run (synthetic data)"></p>
+
+<h2>Limits</h2><ul><li>All prices and requests are synthetic data that the code generates from a simple toy model (exponential competing prices with a fixed free-win mass), not real auction logs or the paper&#x27;s data.</li><li>The run uses one setting of lam and one random draw per free-win level, so the numbers show one toy example and come with no error bars.</li><li>This is a small illustration of the idea only. It is not a test or reimplementation of the paper&#x27;s method and says nothing about its published results.</li></ul>
+<h2>A small project we could try</h2>
+<p><strong>How free-win estimation error travels from one channel to a shared bid target</strong>. In a toy first-price channel where some impressions are won for free, which errors in the estimated free-win probability cost the most surplus, and do they shift a shared cross-channel marginal cost target?</p>
+<ol><li>Week 1: let the free-win probability vary per request with a synthetic user experience score, and keep the closed-form toy bid.</li><li>Week 2: sweep bias and noise in the estimated free-win probability and map where surplus loss is large or negligible.</li><li>Week 3: add a second-price toy channel with a shared spend constraint and track how estimation error moves the shared target.</li><li>Week 4: write a short note with the sweeps, failure regions, and open questions to discuss together.</li></ol>
+<p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
+<h2>Code</h2><p><a href="https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238">https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238</a> (MIT license). Run it with
+<code>python3 src/run_demo.py</code>.</p>
+<footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
+</body></html>
