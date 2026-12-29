@@ -29,7 +29,7 @@ Expected surplus and spend are computed in closed form for each request, then
 averaged over 20,000 synthetic values (fixed seed), so there is no price noise.
 All settings are this toy's own choices. Nothing here reproduces the paper.
 
-Run from the repo root:  python3 src/run_safe.py
+Run from the repo root:  python3 src/run_robust.py
 """
 
 import json
