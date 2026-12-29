@@ -19,11 +19,23 @@ It is not a reproduction of that paper and does not use its data or results.</p>
 <p><img src="figure.png" alt="Figure from the demo run (synthetic data)"></p>
 
 <h2>Limits</h2><ul><li>All prices and requests are synthetic data that the code generates from a simple toy model (exponential competing prices with a fixed free-win mass), not real auction logs or the paper&#x27;s data.</li><li>The run uses one setting of lam and one random draw per free-win level, so the numbers show one toy example and come with no error bars.</li><li>This is a small illustration of the idea only. It is not a test or reimplementation of the paper&#x27;s method and says nothing about its published results.</li></ul>
+<h2>Follow-up - robust bidding when the free-win estimate is off</h2>
+<p>What can a bidder guarantee when its free-win estimate p_hat is only known to lie within a band [p_hat - eps, p_hat + eps]? The follow-up script (<code>python3 src/run_robust.py</code>) uses the same toy model with lam = 2.0, p_hat = 0.5 and bands of 0.1 and 0.2. Surplus and spend are computed in closed form per request and averaged over 20,000 synthetic values.</p>
+<ul>
+<li>In this toy, expected surplus is linear in the free-win rate for any fixed bid. So each robust rule tested (max-min surplus, min-max regret) is the ordinary optimal bid with a shifted plug-in rate, and the worst regret over the band sits at one of its ends.</li>
+<li>One channel. The min-max regret plug-in is 0.5038 for a band of 0.1, close to p_hat. Worst mean regret over the band falls only from 1.224% to 1.139% of the best surplus (5.063% to 4.479% for a band of 0.2), and the rule costs nothing measurable when the estimate is right. The max-min surplus rule is lopsided: ratio 0.9905 when right and 0.9627 when the true rate is 0.1 higher.</li>
+<li>Two channels, one shared budget (0.7 of unconstrained spend), one shared multiplier mu as a toy stand-in for a shared marginal cost target. Channel A has the error, channel B's free-win rate of 0.2 is known. An error of +0.1 in channel A pushes true spend to 1.0326 of the budget with the nominal plan (1.0977 at +0.3). It also moves the right multiplier (0.1362 at +0.1, 0.3768 at -0.1, against the nominal 0.2579), so channel B's surplus ranges from 0.9908 to 1.0123 of the oracle's even though B is estimated exactly.</li>
+<li>A budget-safe plan (same bids, mu set so spend planned at p_hat + 0.1 meets the budget) stays at or under the budget for every error in the band. When the estimate is right it gives up 0.17% of total surplus and leaves 3.15% of the budget unspent.</li>
+<li>Takeaway for this toy: surplus loss from a wrong free-win rate is second order and robust shading buys little, while the budget and the shared multiplier react at first order.</li>
+</ul>
+<p><img src="robust_figure.png" alt="Left: surplus ratio against free-win error for four bid rules in one channel. Middle: total and channel B surplus against the error in channel A under a shared budget. Right: true spend over budget for the oracle, nominal and budget-safe plans (synthetic data)"></p>
+<p>Limits - synthetic toy only, one lam, one value distribution, expected values rather than auction logs. The oracle stops spending the full budget once unconstrained spend falls below it (errors above about +0.22). Nothing here says anything about the HOB paper's own method or results.</p>
+<p><a href="note.pdf">Two-page note on this follow-up (PDF)</a></p>
 <h2>A small project we could try</h2>
 <p><strong>How free-win estimation error travels from one channel to a shared bid target</strong>. In a toy first-price channel where some impressions are won for free, which errors in the estimated free-win probability cost the most surplus, and do they shift a shared cross-channel marginal cost target?</p>
 <ol><li>Week 1: let the free-win probability vary per request with a synthetic user experience score, and keep the closed-form toy bid.</li><li>Week 2: sweep bias and noise in the estimated free-win probability and map where surplus loss is large or negligible.</li><li>Week 3: add a second-price toy channel with a shared spend constraint and track how estimation error moves the shared target.</li><li>Week 4: write a short note with the sweeps, failure regions, and open questions to discuss together.</li></ol>
 <p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
 <h2>Code</h2><p><a href="https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238">https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238</a> (MIT license). Run it with
-<code>python3 src/run_demo.py</code>.</p>
+<code>python3 src/run_demo.py</code> and <code>python3 src/run_robust.py</code>.</p>
 <footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
 </body></html>
