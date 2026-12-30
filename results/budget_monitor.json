@@ -1,0 +1,474 @@
+{
+  "summary": {
+    "lam": 2.0,
+    "p_hat": 0.5,
+    "p_b": 0.2,
+    "budget_share": 0.7,
+    "band": 0.1,
+    "n_steps": 10000,
+    "n_days": 40,
+    "check_every": 200,
+    "z_flag": 3.0,
+    "z_plan": 2.0,
+    "replan_every_checks": 5,
+    "seed": 23,
+    "nominal": {
+      "value_ratio_when_right": 0.9928,
+      "worst_value_ratio_band": 0.9703,
+      "worst_value_ratio_band_0.2": 0.9288,
+      "value_ratio_at_plus_0.1": 0.9703,
+      "value_ratio_at_minus_0.1": 0.9844,
+      "value_ratio_at_plus_0.2": 0.9288,
+      "offline_before_90pct_at_plus_0.1": 0.0,
+      "offline_before_90pct_at_plus_0.2": 0.0,
+      "max_offline_before_90pct_band": 0.0,
+      "mean_offline_share_at_plus_0.1": 0.021,
+      "flag_rate_when_right": 0.0
+    },
+    "safe": {
+      "value_ratio_when_right": 0.9918,
+      "worst_value_ratio_band": 0.9817,
+      "worst_value_ratio_band_0.2": 0.9586,
+      "value_ratio_at_plus_0.1": 0.9896,
+      "value_ratio_at_minus_0.1": 0.9817,
+      "value_ratio_at_plus_0.2": 0.9586,
+      "offline_before_90pct_at_plus_0.1": 0.0,
+      "offline_before_90pct_at_plus_0.2": 0.0,
+      "max_offline_before_90pct_band": 0.0,
+      "mean_offline_share_at_plus_0.1": 0.0004,
+      "flag_rate_when_right": 0.0
+    },
+    "safe_monitor": {
+      "value_ratio_when_right": 0.9919,
+      "worst_value_ratio_band": 0.9912,
+      "worst_value_ratio_band_0.2": 0.9912,
+      "value_ratio_at_plus_0.1": 0.9939,
+      "value_ratio_at_minus_0.1": 0.9912,
+      "value_ratio_at_plus_0.2": 0.9952,
+      "offline_before_90pct_at_plus_0.1": 0.0,
+      "offline_before_90pct_at_plus_0.2": 0.0,
+      "max_offline_before_90pct_band": 0.0,
+      "mean_offline_share_at_plus_0.1": 0.0003,
+      "flag_rate_when_right": 0.05,
+      "median_flag_share": {
+        "-0.200": 0.02,
+        "-0.150": 0.02,
+        "-0.100": 0.04,
+        "-0.050": 0.12,
+        "-0.000": 0.23,
+        "+0.050": 0.1,
+        "+0.100": 0.04,
+        "+0.150": 0.02,
+        "+0.200": 0.02
+      },
+      "flag_rate": {
+        "-0.200": 1.0,
+        "-0.150": 1.0,
+        "-0.100": 1.0,
+        "-0.050": 1.0,
+        "-0.000": 0.05,
+        "+0.050": 1.0,
+        "+0.100": 1.0,
+        "+0.150": 1.0,
+        "+0.200": 1.0
+      }
+    },
+    "nominal_monitor": {
+      "value_ratio_when_right": 0.9928,
+      "worst_value_ratio_band": 0.9912,
+      "worst_value_ratio_band_0.2": 0.9912,
+      "value_ratio_at_plus_0.1": 0.9939,
+      "value_ratio_at_minus_0.1": 0.9912,
+      "value_ratio_at_plus_0.2": 0.9953,
+      "offline_before_90pct_at_plus_0.1": 0.0,
+      "offline_before_90pct_at_plus_0.2": 0.0,
+      "max_offline_before_90pct_band": 0.0,
+      "mean_offline_share_at_plus_0.1": 0.0003,
+      "flag_rate_when_right": 0.05,
+      "median_flag_share": {
+        "-0.200": 0.02,
+        "-0.150": 0.02,
+        "-0.100": 0.04,
+        "-0.050": 0.12,
+        "-0.000": 0.27999999999999997,
+        "+0.050": 0.12,
+        "+0.100": 0.04,
+        "+0.150": 0.02,
+        "+0.200": 0.02
+      },
+      "flag_rate": {
+        "-0.200": 1.0,
+        "-0.150": 1.0,
+        "-0.100": 1.0,
+        "-0.050": 1.0,
+        "-0.000": 0.05,
+        "+0.050": 1.0,
+        "+0.100": 1.0,
+        "+0.150": 1.0,
+        "+0.200": 1.0
+      }
+    }
+  },
+  "rows": [
+    {
+      "delta": -0.2,
+      "p_true": 0.3,
+      "nominal": {
+        "value_ratio": 0.9684445363613665,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9261871366312968,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9645745342010157,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.8975459230737594,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.993503483102688,
+        "offline_days": 0.35,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006599999999999939,
+        "mean_spend_share": 0.998173429597351,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9935476367400897,
+        "offline_days": 0.35,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006649999999999934,
+        "mean_spend_share": 0.9981542311979885,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      }
+    },
+    {
+      "delta": -0.15,
+      "p_true": 0.35,
+      "nominal": {
+        "value_ratio": 0.977847910868518,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9410895480410545,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9746181735810225,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9119072103700017,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9926478264127659,
+        "offline_days": 0.25,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0004824999999999996,
+        "mean_spend_share": 0.9985935435181756,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9925998482631794,
+        "offline_days": 0.275,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.000514999999999996,
+        "mean_spend_share": 0.9985810394816094,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      }
+    },
+    {
+      "delta": -0.1,
+      "p_true": 0.4,
+      "nominal": {
+        "value_ratio": 0.9843749022028193,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9563789135751085,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9816624032337026,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9266359091397008,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9912011475124908,
+        "offline_days": 0.3,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0005324999999999997,
+        "mean_spend_share": 0.9984835489391208,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.04
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9912204695332143,
+        "offline_days": 0.25,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0004999999999999976,
+        "mean_spend_share": 0.9984723732897784,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.04
+      }
+    },
+    {
+      "delta": -0.05,
+      "p_true": 0.45,
+      "nominal": {
+        "value_ratio": 0.991926912147894,
+        "offline_days": 0.025,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.00024500000000000075,
+        "mean_spend_share": 0.9741237446831394,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9901984849169453,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9442622602213708,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9940826164972288,
+        "offline_days": 0.4,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006374999999999936,
+        "mean_spend_share": 0.9986735485244118,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.12
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9940997345538439,
+        "offline_days": 0.4,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006549999999999945,
+        "mean_spend_share": 0.9986752128745107,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.12
+      }
+    },
+    {
+      "delta": -0.0,
+      "p_true": 0.5,
+      "nominal": {
+        "value_ratio": 0.9927974914634728,
+        "offline_days": 0.125,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006525000000000003,
+        "mean_spend_share": 0.9883593790953615,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9918377964923821,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9582428307556736,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9919346609234255,
+        "offline_days": 0.025,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 9.999999999998898e-06,
+        "mean_spend_share": 0.9605184730446668,
+        "flag_rate": 0.05,
+        "median_flag_share": 0.23
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9928195913566606,
+        "offline_days": 0.15,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006624999999999992,
+        "mean_spend_share": 0.9890770876146675,
+        "flag_rate": 0.05,
+        "median_flag_share": 0.27999999999999997
+      }
+    },
+    {
+      "delta": 0.05,
+      "p_true": 0.55,
+      "nominal": {
+        "value_ratio": 0.9861067981490347,
+        "offline_days": 0.7,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.007342499999999993,
+        "mean_spend_share": 0.9982363100380983,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9921850231944461,
+        "offline_days": 0.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0,
+        "mean_spend_share": 0.9742805424718879,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.993289881496237,
+        "offline_days": 0.275,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0004425000000000012,
+        "mean_spend_share": 0.997765580691199,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.1
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9933245823840493,
+        "offline_days": 0.325,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.00041500000000000147,
+        "mean_spend_share": 0.9978274750193277,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.12
+      }
+    },
+    {
+      "delta": 0.1,
+      "p_true": 0.6,
+      "nominal": {
+        "value_ratio": 0.9702564103077836,
+        "offline_days": 1.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.021045,
+        "mean_spend_share": 0.9999121500562328,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9896146621168509,
+        "offline_days": 0.125,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.00043249999999999956,
+        "mean_spend_share": 0.9887120110793226,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9938778953405276,
+        "offline_days": 0.2,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0003474999999999978,
+        "mean_spend_share": 0.9982491563772069,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.04
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9938869668843037,
+        "offline_days": 0.2,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0002899999999999986,
+        "mean_spend_share": 0.9982498998675678,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.04
+      }
+    },
+    {
+      "delta": 0.15,
+      "p_true": 0.65,
+      "nominal": {
+        "value_ratio": 0.9507049167843196,
+        "offline_days": 1.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0340275,
+        "mean_spend_share": 0.9999189181306306,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9785796814442492,
+        "offline_days": 0.55,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.005227500000000005,
+        "mean_spend_share": 0.9974398996664107,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9914931867905822,
+        "offline_days": 0.225,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0005875000000000019,
+        "mean_spend_share": 0.998321284538676,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9915133161803331,
+        "offline_days": 0.225,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0005900000000000017,
+        "mean_spend_share": 0.9983302015569446,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      }
+    },
+    {
+      "delta": 0.2,
+      "p_true": 0.7,
+      "nominal": {
+        "value_ratio": 0.9287695470250166,
+        "offline_days": 1.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.05333499999999999,
+        "mean_spend_share": 0.9999288686433342,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe": {
+        "value_ratio": 0.9586012367866807,
+        "offline_days": 1.0,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.023089999999999992,
+        "mean_spend_share": 0.9999223953333711,
+        "flag_rate": 0.0,
+        "median_flag_share": null
+      },
+      "safe_monitor": {
+        "value_ratio": 0.9952440792891379,
+        "offline_days": 0.325,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.0006624999999999992,
+        "mean_spend_share": 0.9978086864611043,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      },
+      "nominal_monitor": {
+        "value_ratio": 0.9952692937897487,
+        "offline_days": 0.325,
+        "offline_before_90pct": 0.0,
+        "mean_offline_share": 0.000657499999999997,
+        "mean_spend_share": 0.9978264709355141,
+        "flag_rate": 1.0,
+        "median_flag_share": 0.02
+      }
+    }
+  ]
+}

@@ -14,7 +14,7 @@ Project page: https://aarushkandukoori.github.io/free-win-bid-shading-toy-5238/
 
 It generates its own synthetic data with fixed seeds, runs in under a minute, prints a summary and writes
 `results/results.json` and `results/figure.png`. Two runs give identical numbers. The robust follow-up is
-`python3 src/run_robust.py` (section below).
+`python3 src/run_robust.py` and the hard-budget follow-up is `python3 src/run_budget_monitor.py` (sections below).
 
 ## What it showed (synthetic data, one toy setup)
 
@@ -78,6 +78,37 @@ no price noise. Settings: lam = 2.0, p_hat = 0.5, bands of 0.1 and 0.2.
 Limits of this follow-up: synthetic toy model only, one lam, one value distribution, closed-form expected values
 rather than auction logs, and the "oracle" in the budget part stops spending the full budget once the unconstrained
 spend falls below it (errors above about +0.22). It says nothing about the HOB paper's method or results.
+
+## Hard budget: value lost inside the budget, and an early error monitor
+
+If running out of budget takes the campaign offline, the budget comes first. This follow-up asks how much value a
+conservative plan gives up inside the budget when the free-win estimate is off, and whether a simple monitor can spot
+the error early. Run it with
+
+    python3 src/run_budget_monitor.py
+
+It takes a few minutes on a laptop with fixed seeds and writes `results/budget_monitor.json` and
+`results/budget_monitor_figure.png` (`--figure-only` redraws the figure from the JSON). Same toy and settings as the
+robust follow-up (lam = 2.0, p_hat = 0.5, channel B known at 0.2, budget = 0.7 of unconstrained spend), but each day
+is simulated request by request (10,000 requests per channel, real price draws, 40 days per error level) and the
+budget is hard: when a win would push spend over it, the campaign goes offline for the rest of the day. Value is
+realized surplus over the oracle's expected surplus for the day.
+
+- The monitor uses only channel A's own wins and losses. A request with bid b is lost with probability
+  (1 - p) exp(-lam b), so p_est = 1 - losses / sum exp(-lam b_i). Every 2% of the day it flags when p_est is more than
+  3 standard errors from p_hat, then re-plans the rest of the day: bids use p_est, and the shared multiplier is set so
+  spend planned at p_est + 2 standard errors meets the budget left.
+- Inside the band (error of 0.1 or less), the budget-safe plan keeps between 0.9817 and 0.9922 of the oracle's
+  value. The nominal plan drops to 0.9703 at +0.1, runs out on all 40 days there and is offline 2.1% of the day on
+  average. The budget-safe plan is offline 2.3% of the day at +0.2, outside its band.
+- At an error of 0.1 the monitor flags on every day after a median of 4% of the day (10 to 12% at 0.05). With the
+  estimate right it flagged on 2 of 40 days. After re-planning, value stays at 0.9912 or more of the oracle's for every
+  error up to 0.2, and mean time offline is at most 0.07% of the day. It still reaches the budget close to the end of
+  the day on 20 to 40% of days, so an end-of-day reserve is the next thing to add.
+
+Limits of this follow-up: synthetic toy only, one lam, one value distribution, one budget level, 40 simulated days per
+error level (differences of about 0.1% are within noise), and the price shape is known apart from the free-win rate.
+A two-page note is in `docs/budget_note.pdf`.
 
 ## Proposal
 

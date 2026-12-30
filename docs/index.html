@@ -31,11 +31,20 @@ It is not a reproduction of that paper and does not use its data or results.</p>
 <p><img src="robust_figure.png" alt="Left: surplus ratio against free-win error for four bid rules in one channel. Middle: total and channel B surplus against the error in channel A under a shared budget. Right: true spend over budget for the oracle, nominal and budget-safe plans (synthetic data)"></p>
 <p>Limits - synthetic toy only, one lam, one value distribution, expected values rather than auction logs. The oracle stops spending the full budget once unconstrained spend falls below it (errors above about +0.22). Nothing here says anything about the HOB paper's own method or results.</p>
 <p><a href="note.pdf">Two-page note on this follow-up (PDF)</a></p>
+<h2>Follow-up - hard budget, value lost inside it, and an early error monitor</h2>
+<p>If running out of budget takes the campaign offline, the budget comes first. This follow-up (<code>python3 src/run_budget_monitor.py</code>) keeps the same toy and settings but simulates each day request by request (10,000 requests per channel, real price draws, 40 days per error level) with a hard budget: when a win would push spend over it, the campaign goes offline for the rest of the day. Value is realized surplus over the oracle&#x27;s expected surplus for the day.</p>
+<ul>
+<li>The monitor uses only channel A&#x27;s own wins and losses: a request with bid b is lost with probability (1 - p) exp(-lam b), so p_est = 1 - losses / sum exp(-lam b_i). Every 2% of the day it flags when p_est is more than 3 standard errors from p_hat, then re-plans the rest of the day with p_est and plans spend at p_est + 2 standard errors.</li>
+<li>Inside the band (error of 0.1 or less), the budget-safe plan keeps between 0.9817 and 0.9922 of the oracle&#x27;s value. The nominal plan drops to 0.9703 at +0.1 and is offline 2.1% of the day on average there.</li>
+<li>At an error of 0.1 the monitor flags on every day after a median of 4% of the day; with the estimate right it flagged on 2 of 40 days. After re-planning, value stays at 0.9912 or more of the oracle&#x27;s for every error up to 0.2, with mean time offline at most 0.07% of the day. It still reaches the budget near the end of 20 to 40% of days, so an end-of-day reserve is next.</li>
+</ul>
+<p><img src="budget_monitor_figure.png" alt="Left: value over oracle value against the free-win error for four plans under a hard budget. Middle: share of the day offline. Right: how early and how often the monitor flags (synthetic data)"></p>
+<p>Two-page note: <a href="budget_note.pdf">budget_note.pdf</a>. Synthetic toy only; it says nothing about the HOB paper&#x27;s method or results.</p>
 <h2>A small project we could try</h2>
 <p><strong>How free-win estimation error travels from one channel to a shared bid target</strong>. In a toy first-price channel where some impressions are won for free, which errors in the estimated free-win probability cost the most surplus, and do they shift a shared cross-channel marginal cost target?</p>
 <ol><li>Week 1: let the free-win probability vary per request with a synthetic user experience score, and keep the closed-form toy bid.</li><li>Week 2: sweep bias and noise in the estimated free-win probability and map where surplus loss is large or negligible.</li><li>Week 3: add a second-price toy channel with a shared spend constraint and track how estimation error moves the shared target.</li><li>Week 4: write a short note with the sweeps, failure regions, and open questions to discuss together.</li></ol>
 <p><a href="proposal.pdf">Proposal as a one-page PDF</a></p>
 <h2>Code</h2><p><a href="https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238">https://github.com/aarushkandukoori/free-win-bid-shading-toy-5238</a> (MIT license). Run it with
-<code>python3 src/run_demo.py</code> and <code>python3 src/run_robust.py</code>.</p>
+<code>python3 src/run_demo.py</code>, <code>python3 src/run_robust.py</code> and <code>python3 src/run_budget_monitor.py</code>.</p>
 <footer>Made by Aarush Kandukoori, Carnegie Mellon University. Contact: akanduko@andrew.cmu.edu</footer>
 </body></html>

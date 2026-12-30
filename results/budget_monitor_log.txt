@@ -1,0 +1,131 @@
+delta -0.200 done
+delta -0.150 done
+delta -0.100 done
+delta -0.050 done
+delta -0.000 done
+delta +0.050 done
+delta +0.100 done
+delta +0.150 done
+delta +0.200 done
+Hard budget + early error monitor (synthetic toy)
+delta   value/oracle: nom  safe  safe+mon  nom+mon | offline<90%: nom  safe  safe+mon  nom+mon | flag rate, median flag point (safe+mon)
+-0.200   0.9684  0.9646  0.9935  0.9935  |  0.00  0.00  0.00  0.00  |  1.00  0.02
+-0.150   0.9778  0.9746  0.9926  0.9926  |  0.00  0.00  0.00  0.00  |  1.00  0.02
+-0.100   0.9844  0.9817  0.9912  0.9912  |  0.00  0.00  0.00  0.00  |  1.00  0.04
+-0.050   0.9919  0.9902  0.9941  0.9941  |  0.00  0.00  0.00  0.00  |  1.00  0.12
+-0.000   0.9928  0.9918  0.9919  0.9928  |  0.00  0.00  0.00  0.00  |  0.05  0.23
++0.050   0.9861  0.9922  0.9933  0.9933  |  0.00  0.00  0.00  0.00  |  1.00  0.10
++0.100   0.9703  0.9896  0.9939  0.9939  |  0.00  0.00  0.00  0.00  |  1.00  0.04
++0.150   0.9507  0.9786  0.9915  0.9915  |  0.00  0.00  0.00  0.00  |  1.00  0.02
++0.200   0.9288  0.9586  0.9952  0.9953  |  0.00  0.00  0.00  0.00  |  1.00  0.02
+{
+  "lam": 2.0,
+  "p_hat": 0.5,
+  "p_b": 0.2,
+  "budget_share": 0.7,
+  "band": 0.1,
+  "n_steps": 10000,
+  "n_days": 40,
+  "check_every": 200,
+  "z_flag": 3.0,
+  "z_plan": 2.0,
+  "replan_every_checks": 5,
+  "seed": 23,
+  "nominal": {
+    "value_ratio_when_right": 0.9928,
+    "worst_value_ratio_band": 0.9703,
+    "worst_value_ratio_band_0.2": 0.9288,
+    "value_ratio_at_plus_0.1": 0.9703,
+    "value_ratio_at_minus_0.1": 0.9844,
+    "value_ratio_at_plus_0.2": 0.9288,
+    "offline_before_90pct_at_plus_0.1": 0.0,
+    "offline_before_90pct_at_plus_0.2": 0.0,
+    "max_offline_before_90pct_band": 0.0,
+    "mean_offline_share_at_plus_0.1": 0.021,
+    "flag_rate_when_right": 0.0
+  },
+  "safe": {
+    "value_ratio_when_right": 0.9918,
+    "worst_value_ratio_band": 0.9817,
+    "worst_value_ratio_band_0.2": 0.9586,
+    "value_ratio_at_plus_0.1": 0.9896,
+    "value_ratio_at_minus_0.1": 0.9817,
+    "value_ratio_at_plus_0.2": 0.9586,
+    "offline_before_90pct_at_plus_0.1": 0.0,
+    "offline_before_90pct_at_plus_0.2": 0.0,
+    "max_offline_before_90pct_band": 0.0,
+    "mean_offline_share_at_plus_0.1": 0.0004,
+    "flag_rate_when_right": 0.0
+  },
+  "safe_monitor": {
+    "value_ratio_when_right": 0.9919,
+    "worst_value_ratio_band": 0.9912,
+    "worst_value_ratio_band_0.2": 0.9912,
+    "value_ratio_at_plus_0.1": 0.9939,
+    "value_ratio_at_minus_0.1": 0.9912,
+    "value_ratio_at_plus_0.2": 0.9952,
+    "offline_before_90pct_at_plus_0.1": 0.0,
+    "offline_before_90pct_at_plus_0.2": 0.0,
+    "max_offline_before_90pct_band": 0.0,
+    "mean_offline_share_at_plus_0.1": 0.0003,
+    "flag_rate_when_right": 0.05,
+    "median_flag_share": {
+      "-0.200": 0.02,
+      "-0.150": 0.02,
+      "-0.100": 0.04,
+      "-0.050": 0.12,
+      "-0.000": 0.23,
+      "+0.050": 0.1,
+      "+0.100": 0.04,
+      "+0.150": 0.02,
+      "+0.200": 0.02
+    },
+    "flag_rate": {
+      "-0.200": 1.0,
+      "-0.150": 1.0,
+      "-0.100": 1.0,
+      "-0.050": 1.0,
+      "-0.000": 0.05,
+      "+0.050": 1.0,
+      "+0.100": 1.0,
+      "+0.150": 1.0,
+      "+0.200": 1.0
+    }
+  },
+  "nominal_monitor": {
+    "value_ratio_when_right": 0.9928,
+    "worst_value_ratio_band": 0.9912,
+    "worst_value_ratio_band_0.2": 0.9912,
+    "value_ratio_at_plus_0.1": 0.9939,
+    "value_ratio_at_minus_0.1": 0.9912,
+    "value_ratio_at_plus_0.2": 0.9953,
+    "offline_before_90pct_at_plus_0.1": 0.0,
+    "offline_before_90pct_at_plus_0.2": 0.0,
+    "max_offline_before_90pct_band": 0.0,
+    "mean_offline_share_at_plus_0.1": 0.0003,
+    "flag_rate_when_right": 0.05,
+    "median_flag_share": {
+      "-0.200": 0.02,
+      "-0.150": 0.02,
+      "-0.100": 0.04,
+      "-0.050": 0.12,
+      "-0.000": 0.27999999999999997,
+      "+0.050": 0.12,
+      "+0.100": 0.04,
+      "+0.150": 0.02,
+      "+0.200": 0.02
+    },
+    "flag_rate": {
+      "-0.200": 1.0,
+      "-0.150": 1.0,
+      "-0.100": 1.0,
+      "-0.050": 1.0,
+      "-0.000": 0.05,
+      "+0.050": 1.0,
+      "+0.100": 1.0,
+      "+0.150": 1.0,
+      "+0.200": 1.0
+    }
+  }
+}
+Wrote results/budget_monitor.json and results/budget_monitor_figure.png
